@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galerie Holm — платформа для митців</title>
+<meta name="description" content="Пропозиція RTEM Design: платформа, де митці реєструються, виставляють і продають свої роботи.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314130F'/%3E%3Crect x='8' y='7' width='16' height='18' fill='none' stroke='%23FAF9F6' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FF6A28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="loader" id="loader"><span id="loaderPct">0%</span></div>
+
+<!-- Top bar -->
+<header class="bar" id="bar">
+  <a class="bar-brand" href="#entry">Galerie Holm</a>
+  <nav class="bar-nav">
+    <a href="#artist">Зала митця</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#curator">Куратор</a>
+    <a href="#stages">Етапи</a>
+  </nav>
+  <span class="bar-clock"><span>Вінниця</span> <b id="clock">00:00</b></span>
+  <i class="bar-progress" id="progress"></i>
+</header>
+
+<!-- Floating gallery plan -->
+<div class="plan" id="plan">
+  <button class="plan-btn" id="planBtn" aria-expanded="false">
+    <span class="plan-btn-n" id="planN">00</span>
+    <span class="plan-btn-t" id="planT">Вхід</span>
+    <span class="plan-btn-ico" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="plan-panel" id="planPanel">
+    <div class="plan-head"><span>План галереї</span><span>13 зал</span></div>
+    <div class="plan-map" id="planMap"></div>
+  </div>
+</div>
+
+<main>
+
+<!-- 00 · ENTRY -->
+<section class="hall entry" id="entry" data-hall="0">
+  <canvas class="entry-canvas" id="heroCanvas"></canvas>
+  <div class="entry-logo" aria-hidden="true">
+    <svg viewBox="0 0 46 30" class="mark"><rect x="1.5" y="1.5" width="43" height="27" rx="1" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="23" cy="15" r="6" fill="currentColor"/></svg>
+    <span>GALERIE&nbsp;HOLM</span>
+  </div>
+  <h1 class="sr">Galerie Holm — платформа для митців</h1>
+  <p class="entry-cap">Платформа, де митці виставляють і&nbsp;продають свої роботи.<br>Потягніть, щоб роззирнутися, і&nbsp;клікніть на&nbsp;роботу.</p>
+  <div class="entry-foot">
+    <span>Пропозиція · RTEM Design</span>
+    <span class="entry-scroll">Гортайте — 12 зал <i>↓</i></span>
+  </div>
+  <div class="cursor-tag" id="heroTag">Відкрити</div>
+</section>
+
+<!-- 01 · TASK -->
+<section class="hall task" id="task" data-hall="1">
+  <header class="hh"><span>01</span><span>Задача</span><span>Зала 01 / 12</span></header>
+  <p class="statement reveal-words">Митець реєструється, створює кабінет, виставляє роботи&nbsp;— і&nbsp;продає&nbsp;їх. Платформа дає йому стіну в&nbsp;галереї, а&nbsp;не&nbsp;місце у&nbsp;стрічці.</p>
+  <div class="task-grid">
+    <figure class="task-photo reveal">
+      <img src="assets/sp/sp7.webp" alt="Абстрактне полотно в темній залі" loading="lazy">
+      <figcaption>Тихий editorial-мінімалізм: роботам — простір, інтерфейсу — мінімум.</figcaption>
+    </figure>
+    <ol class="task-list">
+      <li class="reveal"><b>Вітрина</b><span>Головна, каталог з фільтрами, сторінка роботи, профілі митців, виставки. Покупець бачить роботу так, як у залі.</span></li>
+      <li class="reveal"><b>Кабінет митця</b><span>Реєстрація, профіль, завантаження робіт, статуси, запити від покупців, тариф і оплата.</span></li>
+      <li class="reveal"><b>Кабінет куратора</b><span>Модерація, митці, тарифи, експозиція на головній. Якість галереї під контролем власника.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 · ANALYSIS -->
+<section class="hall analysis" id="analysis" data-hall="2">
+  <header class="hh"><span>02</span><span>Аналіз</span><span>Зала 02 / 12</span></header>
+  <h2 class="big reveal">Платформа заробляє на&nbsp;тарифі, а&nbsp;не&nbsp;на&nbsp;продажах</h2>
+
+  <div class="flow reveal">
+    <div class="flow-node"><small>Покупець</small><b>Бачить роботу</b></div>
+    <div class="flow-arrow"><span>запит</span></div>
+    <div class="flow-node is-dark"><small>Платформа</small><b>Передає запит</b></div>
+    <div class="flow-arrow"><span>лист</span></div>
+    <div class="flow-node"><small>Митець</small><b>Домовляється напряму</b></div>
+    <div class="flow-sub">
+      <span class="flow-sub-line"></span>
+      <span>Митець → Платформа: <b>тариф щомісяця</b>. Гроші за&nbsp;роботу йдуть повз платформу.</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi reveal"><b data-count="20" data-prefix="$">$20</b><span>тариф митця на&nbsp;місяць — у&nbsp;розрахунках</span></div>
+    <div class="kpi reveal"><b data-count="0" data-suffix="%">0%</b><span>комісії з&nbsp;продажу робіт</span></div>
+    <div class="kpi reveal"><b data-count="600" data-prefix="≈$">≈$600</b><span>утримання платформи на&nbsp;місяць</span></div>
+    <div class="kpi reveal"><b data-count="30">30</b><span>платних митців — точка беззбитковості</span></div>
+  </div>
+
+  <div class="two">
+    <div class="reveal">
+      <h3 class="label">Що ми свідомо не&nbsp;будуємо</h3>
+      <ul class="strike" id="strike">
+        <li>Виплати митцям</li>
+        <li>Перевірку особи продавців (KYC)</li>
+        <li>Розщеплення платежів</li>
+        <li>Спори й повернення коштів</li>
+      </ul>
+      <p class="note">Платформа не&nbsp;є&nbsp;посередником у&nbsp;грошах за&nbsp;роботи. Це&nbsp;економить і&nbsp;бюджет, і&nbsp;юридичні ризики. Рішення прийняте — на&nbsp;ньому тримається архітектура.</p>
+    </div>
+    <div class="risk reveal">
+      <h3 class="label">Головний ризик — не&nbsp;технічний</h3>
+      <p class="risk-q">Митець платить за&nbsp;трафік, якого на&nbsp;старті ще&nbsp;немає.</p>
+      <ul class="risk-list">
+        <li><b>Вільний тариф</b> — три роботи без оплати, поріг входу нульовий.</li>
+        <li><b>Наповнення до запуску</b> — 10 профілів і&nbsp;30 робіт, щоб галерея не&nbsp;відкривалась порожньою.</li>
+        <li><b>Запуск під подію</b> — ярмарок чи&nbsp;виставка дають перший потік відвідувачів.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · VISITORS -->
+<section class="hall visitors" id="visitors" data-hall="3">
+  <header class="hh"><span>03</span><span>Три відвідувачі</span><span>Зала 03 / 12</span></header>
+  <h2 class="big reveal">Одна галерея — три&nbsp;різні входи</h2>
+  <div class="roles" role="tablist">
+    <button class="role is-on" data-role="buyer" role="tab">Покупець</button>
+    <button class="role" data-role="artist" role="tab">Митець</button>
+    <button class="role" data-role="curator" role="tab">Куратор</button>
+  </div>
+  <div class="role-stage" id="roleStage">
+    <figure class="role-photo"><img id="rolePhoto" src="assets/sp/sp8.webp" alt=""></figure>
+    <div class="role-body">
+      <p class="role-lead" id="roleLead"></p>
+      <ol class="role-steps" id="roleSteps"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · ARTIST CABINET + 360 HALL -->
+<section class="hall artist" id="artist" data-hall="4">
+  <header class="hh"><span>04</span><span>Кабінет митця</span><span>Зала 04 / 12</span></header>
+  <div class="artist-intro">
+    <h2 class="big reveal">Кожен митець отримує власну залу</h2>
+    <p class="lead reveal">Пройдіться залою Марти Лунд так, як це&nbsp;робить покупець. Гортайте&nbsp;— камера йде вздовж стін і&nbsp;зупиняється біля кожної роботи. Тягніть мишею&nbsp;— роззирайтеся. Клік по&nbsp;роботі відкриває картку.</p>
+  </div>
+</section>
+
+<section class="h360" id="h360" data-hall="4">
+  <div class="h360-stick">
+    <canvas id="roomCanvas"></canvas>
+    <div class="h360-top">
+      <span>Зала митця · Марта Лунд · Берген</span>
+      <span id="h360Count">01 / 10</span>
+    </div>
+    <div class="h360-cap" id="h360Cap"></div>
+    <div class="h360-map">
+      <svg viewBox="-8 -14 16 28" id="h360Map">
+        <rect x="-7" y="-13" width="14" height="26" fill="none" stroke="currentColor" stroke-width=".25"/>
+        <g id="h360MapWorks"></g>
+        <path id="h360Cone" fill="currentColor" opacity=".18"/>
+        <circle id="h360Dot" r=".55" fill="#FF6A28"/>
+      </svg>
+      <span>План зали</span>
+    </div>
+    <div class="h360-ticks" id="h360Ticks"></div>
+    <div class="h360-hint" id="h360Hint">Тягніть, щоб роззирнутися</div>
+    <div class="h360-card" id="h360Card" hidden></div>
+    <p class="h360-note">Віртуальна 3D-зала — демонстрація відчуття. У&nbsp;першій версії профіль митця — галерейна сторінка з&nbsp;тією ж&nbsp;логікою; 3D-зала — опція наступних версій.</p>
+  </div>
+</section>
+
+<section class="hall artist-app" data-hall="4">
+  <div class="app-intro">
+    <h3 class="label">Кабінет зсередини</h3>
+    <p class="lead reveal">Чотири розділи. Митець сам завантажує роботи, бачить їхні статуси, отримує запити від покупців і&nbsp;керує тарифом.</p>
+  </div>
+  <div class="win reveal" id="cab">
+    <div class="win-bar"><i></i><i></i><i></i><span>Кабінет · Марта Лунд</span></div>
+    <div class="win-body">
+      <aside class="win-side">
+        <div class="win-user"><img src="assets/w/t15.webp" alt=""><div><b>Марта Лунд</b><small id="cabPlanLabel">Pro · $20/міс</small></div></div>
+        <button class="win-tab is-on" data-tab="works">Роботи <em id="cabWorksN">8</em></button>
+        <button class="win-tab" data-tab="inbox">Запити <em class="is-hot">3</em></button>
+        <button class="win-tab" data-tab="profile">Профіль</button>
+        <button class="win-tab" data-tab="plan">Тариф і оплата</button>
+      </aside>
+      <div class="win-main">
+        <!-- works -->
+        <div class="pane is-on" data-pane="works">
+          <div class="pane-head">
+            <div><h4>Мої роботи</h4><small>Статуси оновлюються після модерації куратора</small></div>
+            <button class="btn" id="uploadBtn">+ Додати роботу</button>
+          </div>
+          <div class="pipe" id="pipe" hidden>
+            <div class="pipe-file"><b>north_light_final.tif</b><small>14,2 МБ · ліміт 15 МБ</small></div>
+            <ol class="pipe-steps">
+              <li>Завантаження</li><li>Ресайз</li><li>WebP</li><li>Zoom</li><li>На модерацію</li>
+            </ol>
+            <i class="pipe-bar"><i id="pipeFill"></i></i>
+          </div>
+          <div class="cab-grid" id="cabGrid"></div>
+        </div>
+        <!-- inbox -->
+        <div class="pane" data-pane="inbox">
+          <div class="pane-head"><div><h4>Запити від покупців</h4><small>Платформа передає запит — далі ви домовляєтесь напряму</small></div></div>
+          <ul class="inbox" id="inbox"></ul>
+        </div>
+        <!-- profile -->
+        <div class="pane" data-pane="profile">
+          <div class="pane-head"><div><h4>Профіль</h4><small>Публічна сторінка: /artists/marta-lund</small></div><button class="btn btn-ghost">Переглянути</button></div>
+          <div class="prof">
+            <div class="prof-cover"><img src="assets/w/w15.webp" alt=""></div>
+            <div class="prof-fields">
+              <label>Ім'я<span>Марта Лунд</span></label>
+              <label>Місто<span>Берген</span></label>
+              <label>Техніка<span>Олія, полотно</span></label>
+              <label class="wide">Про себе<span>Пише велике абстрактне полотно шарами — до двадцяти шарів на роботу. Виставки: Берген, Осло, Копенгаген.</span></label>
+              <label>Instagram<span>@marta.lund.studio</span></label>
+              <label>Сайт<span>martalund.art</span></label>
+            </div>
+          </div>
+        </div>
+        <!-- plan -->
+        <div class="pane" data-pane="plan">
+          <div class="pane-head"><div><h4>Тариф і оплата</h4><small>Тільки місячна оплата. Даунгрейд ховає роботи понад ліміт — не видаляє.</small></div></div>
+          <div class="tiers">
+            <button class="tier" data-plan="free"><small>Вільний</small><b>$0</b><span>До 3 робіт у галереї</span><span>Профіль митця</span><span>Запити від покупців</span><em>Обрати</em></button>
+            <button class="tier is-on" data-plan="pro"><small>Pro</small><b>$20<i>/міс</i></b><span>Безліміт робіт</span><span>Участь у виставках</span><span>Шанс потрапити на головну</span><em>Поточний</em></button>
+          </div>
+          <div class="bill" id="bill">
+            <span>Автоматичне списання щомісяця</span><span>Наступне: 18 грудня</span><span>Квитанція — на пошту</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · CATALOG -->
+<section class="hall catalog" id="catalog" data-hall="5">
+  <header class="hh"><span>05</span><span>Каталог</span><span>Зала 05 / 12</span></header>
+  <div class="cat-top">
+    <h2 class="big reveal">Чотири фільтри — і&nbsp;жодного зайвого</h2>
+    <div class="cat-count"><b id="catCount">28</b><span>робіт<br>знайдено</span></div>
+  </div>
+  <div class="filters" id="filters">
+    <div class="f-group"><span class="f-label">Техніка</span><div class="chips" data-f="tech"></div></div>
+    <div class="f-group"><span class="f-label">Розмір</span><div class="chips" data-f="size"></div></div>
+    <div class="f-group f-price"><span class="f-label">Ціна до <b id="priceOut">$3 000</b></span><input type="range" id="priceRange" min="500" max="3000" step="100" value="3000"></div>
+    <div class="f-group"><span class="f-label">Митець</span><select id="artistSel"></select></div>
+  </div>
+  <div class="cat-grid" id="catGrid"></div>
+  <p class="cat-empty" id="catEmpty" hidden>Нічого не знайдено. Спробуйте розширити ціну.</p>
+</section>
+
+<!-- 06 · WORK -->
+<section class="hall work" id="work" data-hall="6">
+  <header class="hh"><span>06</span><span>Робота в рамі</span><span>Зала 06 / 12</span></header>
+  <div class="work-wrap">
+    <div class="work-wall" id="workWall">
+      <div class="work-frame" id="workFrame" data-frame="black">
+        <img id="workImg" src="assets/w/w02.webp" alt="">
+      </div>
+      <button class="work-zoom" id="workZoomBtn">Збільшити ⤢</button>
+      <div class="work-scale" id="workScale"></div>
+    </div>
+    <div class="work-info">
+      <small class="label" id="workArtist">Марта Лунд · Берген</small>
+      <h2 class="work-title" id="workTitle">Північна вода</h2>
+      <dl class="work-dl">
+        <div><dt>Техніка</dt><dd id="workTech">Олія</dd></div>
+        <div><dt>Розмір</dt><dd id="workSize">90 × 120 см</dd></div>
+        <div><dt>Рік</dt><dd id="workYear">2024</dd></div>
+        <div><dt>Ціна</dt><dd id="workPrice">$2 600</dd></div>
+      </dl>
+      <div class="frames">
+        <span class="f-label">Рама</span>
+        <button data-frame="none">Без рами</button>
+        <button data-frame="black" class="is-on">Чорна</button>
+        <button data-frame="oak">Дуб</button>
+        <button data-frame="white">Біла</button>
+      </div>
+      <form class="ask" id="ask">
+        <button type="button" class="btn btn-big" id="askOpen">Надіслати запит митцю</button>
+        <div class="ask-form" id="askForm" hidden>
+          <input placeholder="Ваше ім'я" value="Ганна">
+          <input placeholder="Email" value="hanna@example.com">
+          <textarea rows="3">Добрий день! Чи можлива доставка до Відня і чи є робота в меншому розмірі?</textarea>
+          <button type="submit" class="btn btn-big">Надіслати</button>
+        </div>
+        <div class="ask-done" id="askDone" hidden>
+          <b>Запит надіслано</b>
+          <span id="askDoneText">Марта Лунд отримала лист і відповість вам напряму.</span>
+          <button type="button" class="btn btn-ghost" id="askReset">Ще раз</button>
+        </div>
+      </form>
+      <p class="note">Платформа не бере грошей за роботу. Покупець і митець домовляються напряму — про оплату, доставку, раму.</p>
+    </div>
+  </div>
+  <div class="more">
+    <h3 class="label">Інші роботи митця</h3>
+    <div class="more-row" id="moreRow"></div>
+  </div>
+</section>
+
+<!-- 07 · CURATOR -->
+<section class="hall curator dark" id="curator" data-hall="7">
+  <header class="hh"><span>07</span><span>Кабінет куратора</span><span>Зала 07 / 12</span></header>
+  <div class="cur-top">
+    <h2 class="big reveal">Куратор тримає рівень галереї</h2>
+    <p class="lead reveal">Жодна робота не з'являється на вітрині без схвалення. Спробуйте: схваліть або відхиліть роботи в черзі.</p>
+  </div>
+  <div class="win win-dark reveal" id="adm">
+    <div class="win-bar"><i></i><i></i><i></i><span>Адмінка · Galerie Holm</span></div>
+    <div class="win-body">
+      <aside class="win-side">
+        <div class="win-user"><span class="win-av">GH</span><div><b>Куратор</b><small>Повний доступ</small></div></div>
+        <button class="win-tab is-on" data-tab="mod">Модерація <em class="is-hot" id="modBadge">6</em></button>
+        <button class="win-tab" data-tab="artists">Митці <em>10</em></button>
+        <button class="win-tab" data-tab="tariffs">Тарифи</button>
+        <button class="win-tab" data-tab="expo">Експозиція</button>
+      </aside>
+      <div class="win-main">
+        <div class="pane is-on" data-pane="mod">
+          <div class="mod-stats">
+            <div><b id="mQ">6</b><small>у черзі</small></div>
+            <div><b id="mA">0</b><small>схвалено</small></div>
+            <div><b id="mR">0</b><small>відхилено</small></div>
+          </div>
+          <div class="mod-list" id="modList"></div>
+          <div class="mod-empty" id="modEmpty" hidden><b>Черга порожня</b><span>Схвалені роботи вже на вітрині, митцям пішли листи.</span><button class="btn btn-ghost" id="modReset">Повернути демо</button></div>
+        </div>
+        <div class="pane" data-pane="artists">
+          <table class="tbl" id="artTbl"><thead><tr><th>Митець</th><th>Місто</th><th>Тариф</th><th>Роботи</th><th>Статус</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="pane" data-pane="tariffs">
+          <div class="tar-stats" id="tarStats"></div>
+          <p class="note">Передплата списується автоматично. Якщо оплата не пройшла — митцю йде лист, через 7 днів роботи понад 3 ховаються.</p>
+        </div>
+        <div class="pane" data-pane="expo">
+          <div class="pane-head"><div><h4>Експозиція на головній</h4><small>Оберіть до 6 робіт. Порядок = порядок на головній.</small></div><b class="expo-n" id="expoN">0 / 6</b></div>
+          <div class="expo-prev" id="expoPrev"></div>
+          <div class="expo-grid" id="expoGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · REVENUE -->
+<section class="hall revenue" id="revenue" data-hall="8">
+  <header class="hh"><span>08</span><span>Дохід платформи</span><span>Зала 08 / 12</span></header>
+  <h2 class="big reveal">Скільки митців потрібно, щоб галерея себе окупала</h2>
+  <div class="rev">
+    <div class="rev-ctrl">
+      <label class="f-label" for="revRange">Платних митців</label>
+      <output class="rev-n" id="revN">12</output>
+      <input type="range" id="revRange" min="0" max="100" value="12">
+      <div class="rev-tariff"><span class="f-label">Тариф Pro</span><button data-t="15">$15</button><button data-t="20" class="is-on">$20</button><button data-t="30">$30</button></div>
+      <dl class="rev-dl">
+        <div><dt>Дохід / міс</dt><dd id="revIn">$240</dd></div>
+        <div><dt>Утримання / міс</dt><dd>≈$600</dd></div>
+        <div class="rev-res"><dt>Результат</dt><dd id="revRes">−$360</dd></div>
+      </dl>
+    </div>
+    <div class="rev-chart">
+      <svg viewBox="0 0 600 340" preserveAspectRatio="none" id="revSvg"></svg>
+      <div class="rev-be" id="revBe">Беззбитковість: <b>30</b> митців</div>
+    </div>
+  </div>
+  <p class="note rev-note">Утримання ≈$600/міс — інфраструктура, листи, оновлення, підтримка. Сценарій для розрахунку; ціну тарифу підтверджуємо разом.</p>
+</section>
+
+<!-- 09 · MOBILE -->
+<section class="hall mobile" id="mobile" data-hall="9">
+  <header class="hh"><span>09</span><span>Мобільна версія</span><span>Зала 09 / 12</span></header>
+  <div class="mob">
+    <div class="mob-text">
+      <h2 class="big reveal">Галерея в&nbsp;кишені — у&nbsp;браузері</h2>
+      <p class="lead reveal">Повна адаптація під телефон і&nbsp;планшет. Без окремого застосунку: посилання відкривається одразу, нічого не&nbsp;треба встановлювати.</p>
+      <div class="mob-tabs" id="mobTabs">
+        <button class="is-on" data-s="0">Головна</button><button data-s="1">Каталог</button><button data-s="2">Робота</button>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="phone-in">
+        <div class="phone-notch"></div>
+        <div class="phone-track" id="phoneTrack">
+          <div class="ps ps-home"></div>
+          <div class="ps ps-cat"></div>
+          <div class="ps ps-work"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · STAGES -->
+<section class="hall stages" id="stages" data-hall="10">
+  <header class="hh"><span>10</span><span>Етапи</span><span>Зала 10 / 12</span></header>
+  <h2 class="big reveal">Пʼять етапів, дев'ять-десять тижнів</h2>
+  <div class="gantt-head" aria-hidden="true"><span></span><div class="gantt-weeks" id="ganttWeeks"></div></div>
+  <div class="acc" id="acc"></div>
+</section>
+
+<!-- 11 · TERMS -->
+<section class="hall terms" id="terms" data-hall="11">
+  <header class="hh"><span>11</span><span>Умови</span><span>Зала 11 / 12</span></header>
+  <h2 class="big reveal">Що входить у&nbsp;першу версію</h2>
+  <div class="scope">
+    <div class="scope-col reveal">
+      <h3 class="label">Входить</h3>
+      <ul class="ticks">
+        <li>Публічна вітрина: головна, каталог з фільтрами, сторінка роботи, профілі митців, виставки</li>
+        <li>Кабінет митця: реєстрація, профіль, завантаження й редагування робіт, статуси, запити, тариф і оплата</li>
+        <li>Кабінет куратора: модерація, митці, тарифи, експозиція на головній</li>
+        <li>Автоматична щомісячна передплата і транзакційні листи</li>
+        <li>Повна мобільна адаптація</li>
+        <li>Медіа-пайплайн: ресайз, WebP, ліміт 15 МБ на файл, zoom</li>
+        <li>Структура під пошукові системи</li>
+        <li>Наповнення: до 30 робіт і 10 профілів митців</li>
+      </ul>
+    </div>
+    <div class="scope-col scope-out reveal">
+      <h3 class="label">Друга версія — окремо</h3>
+      <ul class="dashes">
+        <li>Оплата робіт через платформу з виплатами</li>
+        <li>Друга й третя мови</li>
+        <li>Журнал та інтерв'ю</li>
+        <li>Листування на платформі, відгуки, торг</li>
+        <li>Доставка й страхування</li>
+        <li>Розширена статистика для митця</li>
+        <li>Тексти, фотообробка, наповнення понад вказане</li>
+      </ul>
+    </div>
+  </div>
+  <div class="simp">
+    <h3 class="label">На чому тримається бюджет</h3>
+    <div class="simp-grid">
+      <div class="reveal"><b>2</b><span>тарифи: Вільний (3 роботи) і Pro (безліміт)</span></div>
+      <div class="reveal"><b>1</b><span>період оплати — місяць. Без річної, без перерахунків</span></div>
+      <div class="reveal"><b>4</b><span>фільтри: техніка, розмір, ціна, митець</span></div>
+      <div class="reveal"><b>1</b><span>набір макетів — десктоп. Мобільну вирішуємо у верстці</span></div>
+    </div>
+  </div>
+  <div class="how">
+    <h3 class="label">Як ми працюємо</h3>
+    <ul class="how-list">
+      <li class="reveal"><b>Офіційно</b><span>Договір із додатком про обсяг, рахунок на кожен етап, акт виконаних робіт.</span></li>
+      <li class="reveal"><b>Права</b><span>Переходять замовнику після фінальної оплати. NDA — за запитом.</span></li>
+      <li class="reveal"><b>Правки</b><span>Два раунди на кожен етап входять у вартість.</span></li>
+      <li class="reveal"><b>Гарантія</b><span>30 днів після запуску виправляємо все, що працює не так, як погоджено.</span></li>
+      <li class="reveal"><b>Власний код</b><span>Кастомна розробка без конструкторів і шаблонів. Хмарна інфраструктура, надійний платіжний провайдер.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 12 · PRICE -->
+<section class="hall price dark" id="price" data-hall="12">
+  <header class="hh"><span>12</span><span>Вартість</span><span>Зала 12 / 12</span></header>
+  <div class="price-hero">
+    <small class="label">Повний цикл першої версії</small>
+    <div class="price-big" id="priceBig">$5 600</div>
+    <p class="price-sub">9–10 тижнів · 5 етапів · від карти екранів до запуску</p>
+  </div>
+  <div class="pay" id="pay">
+    <div class="pay-seg" style="--w:40"><i></i><b>$2 240</b><span>40% — на старті</span></div>
+    <div class="pay-seg" style="--w:30"><i></i><b>$1 680</b><span>30% — після приймання дизайну</span></div>
+    <div class="pay-seg" style="--w:30"><i></i><b>$1 680</b><span>30% — на запуску</span></div>
+  </div>
+  <div class="price-extra">
+    <div><b>Включено</b><span>2 раунди правок на етап · гарантія 30 днів</span></div>
+    <div><b>$35 / год</b><span>правки понад два раунди</span></div>
+    <div><b>$300–500 / міс</b><span>супровід після запуску — за бажанням</span></div>
+  </div>
+
+  <div class="qs">
+    <h3 class="label">Щоб зафіксувати обсяг, нам потрібні відповіді</h3>
+    <ol class="qs-list">
+      <li>Юрисдикція компанії — від неї залежать платежі, податки, мова й валюта.</li>
+      <li>Чи є бренд: логотип, типографіка — чи робимо з нуля.</li>
+      <li>Тарифна сітка: підтвердити два рівні й ціну.</li>
+      <li>Скільком митцям ви вже можете написати на старті.</li>
+      <li>Хто модерує щодня — ви чи ми за супроводом.</li>
+      <li>Мова й валюта першої версії.</li>
+      <li>Дедлайн, прив'язаний до події: ярмарок, виставка.</li>
+    </ol>
+  </div>
+
+  <div class="next">
+    <h3 class="label">Наступні кроки</h3>
+    <div class="next-row">
+      <div><i>1</i><span>Відповіді на сім питань</span></div>
+      <div><i>2</i><span>Фіксуємо обсяг, підписуємо договір</span></div>
+      <div><i>3</i><span>Етап 1: карта екранів і технічне завдання</span></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-big">RTEM&nbsp;DESIGN</div>
+    <div class="foot-row">
+      <span>Артем Кабанчук · Вінниця</span>
+      <a href="https://rtemdesign.com" target="_blank" rel="noopener">rtemdesign.com</a>
+      <a href="https://instagram.com/rtem_design" target="_blank" rel="noopener">@rtem_design</a>
+      <a href="mailto:rtem88@gmail.com">rtem88@gmail.com</a>
+    </div>
+    <small class="credit">Фото робіт — Unsplash, демонстраційні. Імена митців і ціни — вигадані для демо.</small>
+  </footer>
+</section>
+
+</main>
+
+<!-- Zoom viewer -->
+<div class="zoom" id="zoom" hidden><img id="zoomImg" alt=""><button class="zoom-x" id="zoomX">Закрити ✕</button><span class="zoom-hint">Рухайте мишею, щоб роздивитися фактуру</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

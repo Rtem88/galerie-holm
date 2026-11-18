@@ -62,11 +62,22 @@ function labelTex(work, idx) {
     g.fillText(`${work.artist.name}, ${work.year}`, 34, 176);
     g.fillText(`${work.tech} · ${work.size}`, 34, 214);
     g.fillStyle = '#14130F'; g.font = '600 30px "Instrument Sans", sans-serif';
-    g.fillText('$' + work.price.toLocaleString('en-US').replace(',', ' '), 34, 266);
+    g.fillText(money(work.price), 34, 266);
   });
 }
 
-export function initRoom({ section, canvas, works, ui, onOpen }) {
+const UA = {
+  introS: 'Вхід до зали', introH: '8 робіт Марти Лунд',
+  introP: 'Гортайте — камера пройде вздовж стін і зупиниться біля кожної роботи. Тягніть, щоб роззирнутися.',
+  topS: 'План зали', topH: 'Уся експозиція — з одного погляду',
+  topP: 'Кожна робота має своє місце, світло й етикетку. Так само вона живе в каталозі й на сторінці роботи.',
+  open: 'Відкрити роботу',
+};
+let money = n => '$' + n.toLocaleString('en-US').replace(',', ' ');
+
+export function initRoom({ section, canvas, works, ui, onOpen, text, fmt }) {
+  const T = { ...UA, ...text };
+  if (fmt) money = fmt;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -251,11 +262,11 @@ export function initRoom({ section, canvas, works, ui, onOpen }) {
     ui.cap.classList.toggle('is-on', show);
     if (!show) return;
     const k = K[i];
-    if (k.cap === 'intro') ui.cap.innerHTML = `<small>Вхід до зали</small><h3>8 робіт Марти Лунд</h3><p>Гортайте — камера пройде вздовж стін і зупиниться біля кожної роботи. Тягніть, щоб роззирнутися.</p>`;
-    else if (k.cap === 'top') ui.cap.innerHTML = `<small>План зали</small><h3>Уся експозиція — з одного погляду</h3><p>Кожна робота має своє місце, світло й етикетку. Так само вона живе в каталозі й на сторінці роботи.</p>`;
+    if (k.cap === 'intro') ui.cap.innerHTML = `<small>${T.introS}</small><h3>${T.introH}</h3><p>${T.introP}</p>`;
+    else if (k.cap === 'top') ui.cap.innerHTML = `<small>${T.topS}</small><h3>${T.topH}</h3><p>${T.topP}</p>`;
     else {
       const w = k.stop.work;
-      ui.cap.innerHTML = `<small>${String(k.stop.idx + 1).padStart(2, '0')} / 08 · ${w.tech} · ${w.size}</small><h3>${w.title}</h3><p>${w.artist.name}, ${w.year}</p><div class="row"><b>$${w.price.toLocaleString('en-US').replace(',', ' ')}</b><button class="btn" data-open="${w.id}">Відкрити роботу</button></div>`;
+      ui.cap.innerHTML = `<small>${String(k.stop.idx + 1).padStart(2, '0')} / 08 · ${w.tech} · ${w.size}</small><h3>${w.title}</h3><p>${w.artist.name}, ${w.year}</p><div class="row"><b>${money(w.price)}</b><button class="btn" data-open="${w.id}">${T.open}</button></div>`;
     }
     ui.count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(K.length).padStart(2, '0');
   }

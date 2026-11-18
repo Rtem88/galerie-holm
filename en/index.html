@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galerie Holm — a platform for artists</title>
+<meta name="description" content="A proposal by RTEM Design: a platform where artists sign up, exhibit and sell their work.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314130F'/%3E%3Crect x='8' y='7' width='16' height='18' fill='none' stroke='%23FAF9F6' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FF6A28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/styles.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body>
+
+<div class="loader" id="loader"><span id="loaderPct">0%</span></div>
+
+<header class="bar" id="bar">
+  <a class="bar-brand" href="#entry">Galerie Holm</a>
+  <nav class="bar-nav">
+    <a href="#artist">Artist hall</a>
+    <a href="#catalog">Catalogue</a>
+    <a href="#curator">Curator</a>
+    <a href="#stages">Stages</a>
+  </nav>
+  <span class="bar-clock"><a class="bar-lang" href="../">UA</a><span>Vinnytsia</span> <b id="clock">00:00</b></span>
+  <i class="bar-progress" id="progress"></i>
+</header>
+
+<div class="plan" id="plan">
+  <button class="plan-btn" id="planBtn" aria-expanded="false">
+    <span class="plan-btn-n" id="planN">00</span>
+    <span class="plan-btn-t" id="planT">Entrance</span>
+    <span class="plan-btn-ico" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="plan-panel" id="planPanel">
+    <div class="plan-head"><span>Gallery floor plan</span><span>13 halls</span></div>
+    <div class="plan-map" id="planMap"></div>
+  </div>
+</div>
+
+<main>
+
+<!-- 00 · ENTRANCE -->
+<section class="hall entry" id="entry" data-hall="0">
+  <canvas class="entry-canvas" id="heroCanvas"></canvas>
+  <div class="entry-logo" aria-hidden="true">
+    <svg viewBox="0 0 46 30" class="mark"><rect x="1.5" y="1.5" width="43" height="27" rx="1" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="23" cy="15" r="6" fill="currentColor"/></svg>
+    <span>GALERIE&nbsp;HOLM</span>
+  </div>
+  <h1 class="sr">Galerie Holm — a platform for artists</h1>
+  <p class="entry-cap">A platform where artists exhibit and sell their work.<br>Drag to look around, click a work to open it.</p>
+  <div class="entry-foot">
+    <span>A proposal · RTEM Design</span>
+    <span class="entry-scroll">Scroll — 12 halls <i>↓</i></span>
+  </div>
+  <div class="cursor-tag" id="heroTag">Open</div>
+</section>
+
+<!-- 01 · THE BRIEF -->
+<section class="hall task" id="task" data-hall="1">
+  <header class="hh"><span>01</span><span>The brief</span><span>Hall 01 / 12</span></header>
+  <p class="statement reveal-words">An artist signs up, opens an account, exhibits their work&nbsp;— and sells&nbsp;it. The platform gives them a wall in a&nbsp;gallery, not a&nbsp;slot in a&nbsp;feed.</p>
+  <div class="task-grid">
+    <figure class="task-photo reveal">
+      <img src="../assets/sp/sp7.webp" alt="An abstract canvas in a dark gallery room" loading="lazy">
+      <figcaption>Quiet editorial minimalism: space for the work, as little interface as possible.</figcaption>
+    </figure>
+    <ol class="task-list">
+      <li class="reveal"><b>Public gallery</b><span>Home page, catalogue with filters, artwork page, artist profiles, exhibitions. Buyers see each work as they would in a gallery.</span></li>
+      <li class="reveal"><b>Artist account</b><span>Sign-up, profile, uploading works, statuses, buyer enquiries, plan and billing.</span></li>
+      <li class="reveal"><b>Curator panel</b><span>Moderation, artists, plans, home page selection. The owner stays in control of the gallery’s standard.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 · ANALYSIS -->
+<section class="hall analysis" id="analysis" data-hall="2">
+  <header class="hh"><span>02</span><span>Analysis</span><span>Hall 02 / 12</span></header>
+  <h2 class="big reveal">The platform earns from plans, not from sales</h2>
+
+  <div class="flow reveal">
+    <div class="flow-node"><small>Buyer</small><b>Sees a work</b></div>
+    <div class="flow-arrow"><span>enquiry</span></div>
+    <div class="flow-node is-dark"><small>Platform</small><b>Passes it on</b></div>
+    <div class="flow-arrow"><span>email</span></div>
+    <div class="flow-node"><small>Artist</small><b>Agrees terms directly</b></div>
+    <div class="flow-sub">
+      <span class="flow-sub-line"></span>
+      <span>Artist → Platform: <b>a monthly plan</b>. Money for the artwork bypasses the platform.</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi reveal"><b data-count="20" data-prefix="$">$20</b><span>artist plan per month — used in our model</span></div>
+    <div class="kpi reveal"><b data-count="0" data-suffix="%">0%</b><span>commission on sales</span></div>
+    <div class="kpi reveal"><b data-count="600" data-prefix="≈$">≈$600</b><span>monthly running costs of the platform</span></div>
+    <div class="kpi reveal"><b data-count="30">30</b><span>paying artists — the break-even point</span></div>
+  </div>
+
+  <div class="two">
+    <div class="reveal">
+      <h3 class="label">What we deliberately don’t build</h3>
+      <ul class="strike" id="strike">
+        <li>Payouts to artists</li>
+        <li>Seller identity checks (KYC)</li>
+        <li>Split payments</li>
+        <li>Disputes and refunds</li>
+      </ul>
+      <p class="note">The platform never handles money for artworks. That saves both budget and legal risk. The decision is made — the architecture is built on it.</p>
+    </div>
+    <div class="risk reveal">
+      <h3 class="label">The main risk isn’t technical</h3>
+      <p class="risk-q">Artists pay for traffic that doesn’t exist yet at launch.</p>
+      <ul class="risk-list">
+        <li><b>A Free plan</b> — three works at no cost, zero barrier to join.</li>
+        <li><b>Content before launch</b> — 10 profiles and 30 works, so the gallery doesn’t open empty.</li>
+        <li><b>Launch around an event</b> — a fair or exhibition brings the first wave of visitors.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · VISITORS -->
+<section class="hall visitors" id="visitors" data-hall="3">
+  <header class="hh"><span>03</span><span>Three visitors</span><span>Hall 03 / 12</span></header>
+  <h2 class="big reveal">One gallery — three different doors</h2>
+  <div class="roles" role="tablist">
+    <button class="role is-on" data-role="buyer" role="tab">Buyer</button>
+    <button class="role" data-role="artist" role="tab">Artist</button>
+    <button class="role" data-role="curator" role="tab">Curator</button>
+  </div>
+  <div class="role-stage" id="roleStage">
+    <figure class="role-photo"><img id="rolePhoto" src="../assets/sp/sp8.webp" alt=""></figure>
+    <div class="role-body">
+      <p class="role-lead" id="roleLead"></p>
+      <ol class="role-steps" id="roleSteps"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · ARTIST ACCOUNT + 360 HALL -->
+<section class="hall artist" id="artist" data-hall="4">
+  <header class="hh"><span>04</span><span>Artist account</span><span>Hall 04 / 12</span></header>
+  <div class="artist-intro">
+    <h2 class="big reveal">Every artist gets a hall of their own</h2>
+    <p class="lead reveal">Walk through Marta Lund’s hall the way a buyer would. Scroll&nbsp;— the camera moves along the walls and stops at each work. Drag&nbsp;— to look around. Click a work to open its card.</p>
+  </div>
+</section>
+
+<section class="h360" id="h360" data-hall="4">
+  <div class="h360-stick">
+    <canvas id="roomCanvas"></canvas>
+    <div class="h360-top">
+      <span>Artist hall · Marta Lund · Bergen</span>
+      <span id="h360Count">01 / 10</span>
+    </div>
+    <div class="h360-cap" id="h360Cap"></div>
+    <div class="h360-map">
+      <svg viewBox="-8 -14 16 28" id="h360Map">
+        <rect x="-7" y="-13" width="14" height="26" fill="none" stroke="currentColor" stroke-width=".25"/>
+        <g id="h360MapWorks"></g>
+        <path id="h360Cone" fill="currentColor" opacity=".18"/>
+        <circle id="h360Dot" r=".55" fill="#FF6A28"/>
+      </svg>
+      <span>Floor plan</span>
+    </div>
+    <div class="h360-ticks" id="h360Ticks"></div>
+    <div class="h360-hint" id="h360Hint">Drag to look around</div>
+    <div class="h360-card" id="h360Card" hidden></div>
+    <p class="h360-note">The virtual 3D hall demonstrates the feel. In version one the artist profile is a gallery-style page built on the same logic; the 3D hall is an option for later versions.</p>
+  </div>
+</section>
+
+<section class="hall artist-app" data-hall="4">
+  <div class="app-intro">
+    <h3 class="label">The account from the inside</h3>
+    <p class="lead reveal">Four sections. Artists upload their own works, track their status, receive buyer enquiries and manage their plan.</p>
+  </div>
+  <div class="win reveal" id="cab">
+    <div class="win-bar"><i></i><i></i><i></i><span>Account · Marta Lund</span></div>
+    <div class="win-body">
+      <aside class="win-side">
+        <div class="win-user"><img src="../assets/w/t15.webp" alt=""><div><b>Marta Lund</b><small id="cabPlanLabel">Pro · $20/mo</small></div></div>
+        <button class="win-tab is-on" data-tab="works">Works <em id="cabWorksN">8</em></button>
+        <button class="win-tab" data-tab="inbox">Enquiries <em class="is-hot">3</em></button>
+        <button class="win-tab" data-tab="profile">Profile</button>
+        <button class="win-tab" data-tab="plan">Plan & billing</button>
+      </aside>
+      <div class="win-main">
+        <div class="pane is-on" data-pane="works">
+          <div class="pane-head">
+            <div><h4>My works</h4><small>Statuses update after the curator’s review</small></div>
+            <button class="btn" id="uploadBtn">+ Add a work</button>
+          </div>
+          <div class="pipe" id="pipe" hidden>
+            <div class="pipe-file"><b>north_light_final.tif</b><small>14.2 MB · limit 15 MB</small></div>
+            <ol class="pipe-steps">
+              <li>Upload</li><li>Resize</li><li>WebP</li><li>Zoom</li><li>To review</li>
+            </ol>
+            <i class="pipe-bar"><i id="pipeFill"></i></i>
+          </div>
+          <div class="cab-grid" id="cabGrid"></div>
+        </div>
+        <div class="pane" data-pane="inbox">
+          <div class="pane-head"><div><h4>Buyer enquiries</h4><small>The platform passes the enquiry on — you agree terms directly</small></div></div>
+          <ul class="inbox" id="inbox"></ul>
+        </div>
+        <div class="pane" data-pane="profile">
+          <div class="pane-head"><div><h4>Profile</h4><small>Public page: /artists/marta-lund</small></div><button class="btn btn-ghost">Preview</button></div>
+          <div class="prof">
+            <div class="prof-cover"><img src="../assets/w/w15.webp" alt=""></div>
+            <div class="prof-fields">
+              <label>Name<span>Marta Lund</span></label>
+              <label>City<span>Bergen</span></label>
+              <label>Medium<span>Oil on canvas</span></label>
+              <label class="wide">About<span>Large abstract canvases built in layers — up to twenty per work. Exhibitions: Bergen, Oslo, Copenhagen.</span></label>
+              <label>Instagram<span>@marta.lund.studio</span></label>
+              <label>Website<span>martalund.art</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="pane" data-pane="plan">
+          <div class="pane-head"><div><h4>Plan & billing</h4><small>Monthly billing only. Downgrading hides works over the limit — it doesn’t delete them.</small></div></div>
+          <div class="tiers">
+            <button class="tier" data-plan="free"><small>Free</small><b>$0</b><span>Up to 3 works in the gallery</span><span>Artist profile</span><span>Buyer enquiries</span><em>Choose</em></button>
+            <button class="tier is-on" data-plan="pro"><small>Pro</small><b>$20<i>/mo</i></b><span>Unlimited works</span><span>Part of exhibitions</span><span>A chance to be featured on the home page</span><em>Current</em></button>
+          </div>
+          <div class="bill" id="bill">
+            <span>Charged automatically every month</span><span>Next: 18 December</span><span>Receipt by email</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · CATALOGUE -->
+<section class="hall catalog" id="catalog" data-hall="5">
+  <header class="hh"><span>05</span><span>Catalogue</span><span>Hall 05 / 12</span></header>
+  <div class="cat-top">
+    <h2 class="big reveal">Four filters — and not one more</h2>
+    <div class="cat-count"><b id="catCount">28</b><span>works<br>found</span></div>
+  </div>
+  <div class="filters" id="filters">
+    <div class="f-group"><span class="f-label">Medium</span><div class="chips" data-f="tech"></div></div>
+    <div class="f-group"><span class="f-label">Size</span><div class="chips" data-f="size"></div></div>
+    <div class="f-group f-price"><span class="f-label">Price up to <b id="priceOut">$3,000</b></span><input type="range" id="priceRange" min="500" max="3000" step="100" value="3000"></div>
+    <div class="f-group"><span class="f-label">Artist</span><select id="artistSel"></select></div>
+  </div>
+  <div class="cat-grid" id="catGrid"></div>
+  <p class="cat-empty" id="catEmpty" hidden>Nothing found. Try a higher price.</p>
+</section>
+
+<!-- 06 · FRAMED WORK -->
+<section class="hall work" id="work" data-hall="6">
+  <header class="hh"><span>06</span><span>Framed work</span><span>Hall 06 / 12</span></header>
+  <div class="work-wrap">
+    <div class="work-wall" id="workWall">
+      <div class="work-frame" id="workFrame" data-frame="black">
+        <img id="workImg" src="../assets/w/w02.webp" alt="">
+      </div>
+      <button class="work-zoom" id="workZoomBtn">Zoom in ⤢</button>
+      <div class="work-scale" id="workScale"></div>
+    </div>
+    <div class="work-info">
+      <small class="label" id="workArtist">Marta Lund · Bergen</small>
+      <h2 class="work-title" id="workTitle">Northern Water</h2>
+      <dl class="work-dl">
+        <div><dt>Medium</dt><dd id="workTech">Oil</dd></div>
+        <div><dt>Size</dt><dd id="workSize">90 × 120 cm</dd></div>
+        <div><dt>Year</dt><dd id="workYear">2024</dd></div>
+        <div><dt>Price</dt><dd id="workPrice">$2,600</dd></div>
+      </dl>
+      <div class="frames">
+        <span class="f-label">Frame</span>
+        <button data-frame="none">No frame</button>
+        <button data-frame="black" class="is-on">Black</button>
+        <button data-frame="oak">Oak</button>
+        <button data-frame="white">White</button>
+      </div>
+      <form class="ask" id="ask">
+        <button type="button" class="btn btn-big" id="askOpen">Send an enquiry to the artist</button>
+        <div class="ask-form" id="askForm" hidden>
+          <input placeholder="Your name" value="Hanna">
+          <input placeholder="Email" value="hanna@example.com">
+          <textarea rows="3">Hello! Could you ship to Vienna, and is there a smaller version of this work?</textarea>
+          <button type="submit" class="btn btn-big">Send</button>
+        </div>
+        <div class="ask-done" id="askDone" hidden>
+          <b>Enquiry sent</b>
+          <span id="askDoneText">Marta Lund receives an email and will reply to you directly.</span>
+          <button type="button" class="btn btn-ghost" id="askReset">Again</button>
+        </div>
+      </form>
+      <p class="note">The platform takes no money for the artwork. Buyer and artist agree directly on payment, delivery and framing.</p>
+    </div>
+  </div>
+  <div class="more">
+    <h3 class="label">More by this artist</h3>
+    <div class="more-row" id="moreRow"></div>
+  </div>
+</section>
+
+<!-- 07 · CURATOR -->
+<section class="hall curator dark" id="curator" data-hall="7">
+  <header class="hh"><span>07</span><span>Curator panel</span><span>Hall 07 / 12</span></header>
+  <div class="cur-top">
+    <h2 class="big reveal">The curator keeps the gallery’s standard</h2>
+    <p class="lead reveal">No work reaches the gallery without approval. Try it: approve or decline the works in the queue.</p>
+  </div>
+  <div class="win win-dark reveal" id="adm">
+    <div class="win-bar"><i></i><i></i><i></i><span>Admin · Galerie Holm</span></div>
+    <div class="win-body">
+      <aside class="win-side">
+        <div class="win-user"><span class="win-av">GH</span><div><b>Curator</b><small>Full access</small></div></div>
+        <button class="win-tab is-on" data-tab="mod">Moderation <em class="is-hot" id="modBadge">6</em></button>
+        <button class="win-tab" data-tab="artists">Artists <em>10</em></button>
+        <button class="win-tab" data-tab="tariffs">Plans</button>
+        <button class="win-tab" data-tab="expo">Home page</button>
+      </aside>
+      <div class="win-main">
+        <div class="pane is-on" data-pane="mod">
+          <div class="mod-stats">
+            <div><b id="mQ">6</b><small>in queue</small></div>
+            <div><b id="mA">0</b><small>approved</small></div>
+            <div><b id="mR">0</b><small>declined</small></div>
+          </div>
+          <div class="mod-list" id="modList"></div>
+          <div class="mod-empty" id="modEmpty" hidden><b>The queue is empty</b><span>Approved works are live, artists have been emailed.</span><button class="btn btn-ghost" id="modReset">Reset demo</button></div>
+        </div>
+        <div class="pane" data-pane="artists">
+          <table class="tbl" id="artTbl"><thead><tr><th>Artist</th><th>City</th><th>Plan</th><th>Works</th><th>Status</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="pane" data-pane="tariffs">
+          <div class="tar-stats" id="tarStats"></div>
+          <p class="note">Subscriptions are charged automatically. If a payment fails, the artist is emailed; after 7 days works beyond 3 are hidden.</p>
+        </div>
+        <div class="pane" data-pane="expo">
+          <div class="pane-head"><div><h4>Home page selection</h4><small>Pick up to 6 works. The order here is the order on the home page.</small></div><b class="expo-n" id="expoN">0 / 6</b></div>
+          <div class="expo-prev" id="expoPrev"></div>
+          <div class="expo-grid" id="expoGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · REVENUE -->
+<section class="hall revenue" id="revenue" data-hall="8">
+  <header class="hh"><span>08</span><span>Platform revenue</span><span>Hall 08 / 12</span></header>
+  <h2 class="big reveal">How many artists it takes for the gallery to pay for itself</h2>
+  <div class="rev">
+    <div class="rev-ctrl">
+      <label class="f-label" for="revRange">Paying artists</label>
+      <output class="rev-n" id="revN">12</output>
+      <input type="range" id="revRange" min="0" max="100" value="12">
+      <div class="rev-tariff"><span class="f-label">Pro plan</span><button data-t="15">$15</button><button data-t="20" class="is-on">$20</button><button data-t="30">$30</button></div>
+      <dl class="rev-dl">
+        <div><dt>Revenue / mo</dt><dd id="revIn">$240</dd></div>
+        <div><dt>Running costs / mo</dt><dd>≈$600</dd></div>
+        <div class="rev-res"><dt>Result</dt><dd id="revRes">−$360</dd></div>
+      </dl>
+    </div>
+    <div class="rev-chart">
+      <svg viewBox="0 0 600 340" preserveAspectRatio="none" id="revSvg"></svg>
+      <div class="rev-be" id="revBe">Break-even: <b>30</b> artists</div>
+    </div>
+  </div>
+  <p class="note rev-note">Running costs ≈$600/mo — infrastructure, emails, updates, support. A scenario for planning; we confirm the plan price together.</p>
+</section>
+
+<!-- 09 · MOBILE -->
+<section class="hall mobile" id="mobile" data-hall="9">
+  <header class="hh"><span>09</span><span>Mobile</span><span>Hall 09 / 12</span></header>
+  <div class="mob">
+    <div class="mob-text">
+      <h2 class="big reveal">A gallery in your pocket — in the browser</h2>
+      <p class="lead reveal">Fully adapted for phones and tablets. No separate app: the link opens instantly, nothing to install.</p>
+      <div class="mob-tabs" id="mobTabs">
+        <button class="is-on" data-s="0">Home</button><button data-s="1">Catalogue</button><button data-s="2">Work</button>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="phone-in">
+        <div class="phone-notch"></div>
+        <div class="phone-track" id="phoneTrack">
+          <div class="ps ps-home"></div>
+          <div class="ps ps-cat"></div>
+          <div class="ps ps-work"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · STAGES -->
+<section class="hall stages" id="stages" data-hall="10">
+  <header class="hh"><span>10</span><span>Stages</span><span>Hall 10 / 12</span></header>
+  <h2 class="big reveal">Five stages, nine to ten weeks</h2>
+  <div class="gantt-head" aria-hidden="true"><span></span><div class="gantt-weeks" id="ganttWeeks"></div></div>
+  <div class="acc" id="acc"></div>
+</section>
+
+<!-- 11 · TERMS -->
+<section class="hall terms" id="terms" data-hall="11">
+  <header class="hh"><span>11</span><span>Terms</span><span>Hall 11 / 12</span></header>
+  <h2 class="big reveal">What version one includes</h2>
+  <div class="scope">
+    <div class="scope-col reveal">
+      <h3 class="label">Included</h3>
+      <ul class="ticks">
+        <li>Public gallery: home page, catalogue with filters, artwork page, artist profiles, exhibitions</li>
+        <li>Artist account: sign-up, profile, uploading and editing works, statuses, enquiries, plan and billing</li>
+        <li>Curator panel: moderation, artists, plans, home page selection</li>
+        <li>Automatic monthly subscription and transactional emails</li>
+        <li>Fully responsive mobile version</li>
+        <li>Media pipeline: resizing, WebP, 15 MB per file, zoom</li>
+        <li>Search-engine-friendly structure</li>
+        <li>Content: up to 30 works and 10 artist profiles</li>
+      </ul>
+    </div>
+    <div class="scope-col scope-out reveal">
+      <h3 class="label">Version two — priced separately</h3>
+      <ul class="dashes">
+        <li>Paying for artworks through the platform, with payouts</li>
+        <li>Second and third languages</li>
+        <li>Journal and interviews</li>
+        <li>On-platform messaging, reviews, offers</li>
+        <li>Shipping and insurance</li>
+        <li>Advanced statistics for artists</li>
+        <li>Copywriting, photo retouching, content beyond the above</li>
+      </ul>
+    </div>
+  </div>
+  <div class="simp">
+    <h3 class="label">What keeps the budget lean</h3>
+    <div class="simp-grid">
+      <div class="reveal"><b>2</b><span>plans: Free (3 works) and Pro (unlimited)</span></div>
+      <div class="reveal"><b>1</b><span>billing period — monthly. No annual plan, no proration</span></div>
+      <div class="reveal"><b>4</b><span>filters: medium, size, price, artist</span></div>
+      <div class="reveal"><b>1</b><span>set of layouts — desktop. Mobile is solved in the build</span></div>
+    </div>
+  </div>
+  <div class="how">
+    <h3 class="label">How we work</h3>
+    <ul class="how-list">
+      <li class="reveal"><b>Formally</b><span>A contract with a scope appendix, an invoice per stage, a signed acceptance certificate.</span></li>
+      <li class="reveal"><b>Ownership</b><span>All rights pass to you after the final payment. NDA on request.</span></li>
+      <li class="reveal"><b>Revisions</b><span>Two rounds per stage are included in the price.</span></li>
+      <li class="reveal"><b>Warranty</b><span>For 30 days after launch we fix anything that doesn’t work as agreed.</span></li>
+      <li class="reveal"><b>Custom code</b><span>Built from scratch — no site builders or templates. Cloud infrastructure, a reliable payment provider.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 12 · INVESTMENT -->
+<section class="hall price dark" id="price" data-hall="12">
+  <header class="hh"><span>12</span><span>Investment</span><span>Hall 12 / 12</span></header>
+  <div class="price-hero">
+    <small class="label">Version one, end to end</small>
+    <div class="price-big" id="priceBig">$5,600</div>
+    <p class="price-sub">9–10 weeks · 5 stages · from screen map to launch</p>
+  </div>
+  <div class="pay" id="pay">
+    <div class="pay-seg" style="--w:40"><i></i><b>$2,240</b><span>40% — at the start</span></div>
+    <div class="pay-seg" style="--w:30"><i></i><b>$1,680</b><span>30% — on design sign-off</span></div>
+    <div class="pay-seg" style="--w:30"><i></i><b>$1,680</b><span>30% — at launch</span></div>
+  </div>
+  <div class="price-extra">
+    <div><b>Included</b><span>2 rounds of revisions per stage · 30-day warranty</span></div>
+    <div><b>$35 / hour</b><span>revisions beyond two rounds</span></div>
+    <div><b>$300–500 / mo</b><span>post-launch support — optional</span></div>
+  </div>
+
+  <div class="qs">
+    <h3 class="label">To fix the scope, we need your answers</h3>
+    <ol class="qs-list">
+      <li>Your company’s jurisdiction — it determines payments, taxes, language and currency.</li>
+      <li>Do you have a brand (logo, typography), or do we create one from scratch?</li>
+      <li>Pricing: confirm the two tiers and the price.</li>
+      <li>How many artists you can already reach out to at launch.</li>
+      <li>Who moderates day to day — you, or us under a support retainer.</li>
+      <li>Language and currency of version one.</li>
+      <li>A deadline tied to an event: a fair or an exhibition.</li>
+    </ol>
+  </div>
+
+  <div class="next">
+    <h3 class="label">Next steps</h3>
+    <div class="next-row">
+      <div><i>1</i><span>Answers to the seven questions</span></div>
+      <div><i>2</i><span>We fix the scope and sign the contract</span></div>
+      <div><i>3</i><span>Stage 1: screen map and technical specification</span></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-big">RTEM&nbsp;DESIGN</div>
+    <div class="foot-row">
+      <span>Artem Kabanchuk · Vinnytsia</span>
+      <a href="https://rtemdesign.com" target="_blank" rel="noopener">rtemdesign.com</a>
+      <a href="https://instagram.com/rtem_design" target="_blank" rel="noopener">@rtem_design</a>
+      <a href="mailto:rtem88@gmail.com">rtem88@gmail.com</a>
+    </div>
+    <small class="credit">Artwork photos — Unsplash, for demonstration. Artist names and prices are fictional demo content.</small>
+  </footer>
+</section>
+
+</main>
+
+<div class="zoom" id="zoom" hidden><img id="zoomImg" alt=""><button class="zoom-x" id="zoomX">Close ✕</button><span class="zoom-hint">Move the mouse to explore the texture</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -30,6 +30,8 @@ a{color:inherit}
 .bar-nav a{opacity:.55;transition:opacity .3s}
 .bar-nav a:hover,.bar-nav a.is-on{opacity:1}
 .bar-clock{justify-self:end}
+.bar-lang{display:inline-block;margin-right:16px;padding:4px 8px;border:1px solid currentColor;border-radius:999px;font-size:11px;line-height:1}
+.bar-lang:hover{background:#fff;color:#000}
 .bar-clock b{font-weight:600;font-variant-numeric:tabular-nums}
 .bar-progress{position:absolute;left:0;bottom:0;height:1px;width:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
 

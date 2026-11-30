@@ -1,4 +1,4 @@
-import { WORKS, ARTISTS, HALLS, SPACES, fmt } from './data.js';
+import { WORKS, ARTISTS, HALLS, SPACES, fmt } from './data.js?v=20261130';
 import { initHero } from './hero.js';
 import { initRoom } from './room.js';
 

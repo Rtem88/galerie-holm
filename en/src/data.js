@@ -81,7 +81,7 @@ export const HALLS = [
   ['09', 'Mobile',           'mobile'],
   ['10', 'Stages',           'stages'],
   ['11', 'Terms',            'terms'],
-  ['12', 'Investment',       'price'],
+  ['12', 'Next steps',       'price'],
 ];
 
 export const fmt = n => '$' + n.toLocaleString('en-US');

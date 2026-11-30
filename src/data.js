@@ -94,7 +94,7 @@ export const HALLS = [
   ['09', 'Мобільна версія', 'mobile'],
   ['10', 'Етапи',           'stages'],
   ['11', 'Умови',           'terms'],
-  ['12', 'Вартість',        'price'],
+  ['12', 'Наступні кроки',  'price'],
 ];
 
 export const fmt = n => '$' + n.toLocaleString('uk-UA').replace(/\s/g, ' ');

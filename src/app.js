@@ -381,10 +381,6 @@ ScrollTrigger.create({ trigger: '#acc', start: 'top 75%', once: true, onEnter: (
 } });
 
 /* ---------------- 12 price ---------------- */
-ScrollTrigger.create({ trigger: '#priceBig', start: 'top 80%', once: true, onEnter: () => {
-  const o = { v: 0 };
-  gsap.to(o, { v: 5600, duration: 2.2, ease: 'expo.out', onUpdate: () => { $('#priceBig').textContent = '$' + Math.round(o.v).toLocaleString('en-US').replace(',', ' '); } });
-} });
 ScrollTrigger.create({ trigger: '#pay', start: 'top 85%', once: true, onEnter: () => $('#pay').classList.add('is-on') });
 
 addEventListener('load', () => ScrollTrigger.refresh());
